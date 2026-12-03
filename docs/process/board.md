@@ -3,9 +3,9 @@
 | Work item | Planned output | Status |
 | --- | --- | --- |
 | WI-01 Scope the workshop desk | Stakeholders, acceptance criteria and competitor appendix | Done |
-| WI-02 Model the desk | Five use cases, ticket state, data model and design decisions | In progress |
-| WI-03 Specify verification | Decision table, boundaries, state transitions and exit criteria | Planned |
-| WI-04 Build the desk | SQLite schema, domain rules, service and CLI | Planned |
+| WI-02 Model the desk | Five use cases, ticket state, data model and design decisions | Done |
+| WI-03 Specify verification | Decision table, boundaries, state transitions and exit criteria | Done |
+| WI-04 Build the desk | SQLite schema, domain rules, service and CLI | In progress |
 | WI-05 Exercise the release | Automated suite, concurrency and restart evidence | Planned |
 | WI-06 Assess a change | Baseline, impact decision and regression run | Planned |
 | WI-07 Close the release | Coverage, traceability audit, review and reflection | Planned |
