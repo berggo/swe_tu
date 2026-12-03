@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="135" viewBox="0 0 780 135" font-family="DejaVu Sans, sans-serif"><title>Conceptual ER diagram</title><desc>Entity relationships with minimum and maximum cardinalities at each end.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38596a"/></marker></defs>
+<rect x="9" y="52" width="154" height="61" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="86.0" y="88.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Event</text>
+<rect x="308" y="52" width="152" height="61" rx="4" fill="#e9f4f0" stroke="#38596a" stroke-width="1.6"/><text x="384.0" y="88.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Ticket</text>
+<rect x="617" y="52" width="154" height="61" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="694.0" y="88.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Admission</text>
+<line x1="163" y1="82" x2="182" y2="82" stroke="#38596a" stroke-width="1.6"/>
+<line x1="286" y1="82" x2="308" y2="82" stroke="#38596a" stroke-width="1.6"/>
+<polygon points="182,82 234,51 286,82 234,113" fill="white" stroke="#38596a" stroke-width="1.6"/>
+<text x="234" y="87" text-anchor="middle" fill="#183449" font-size="15" font-weight="400">issues</text>
+<line x1="460" y1="82" x2="486" y2="82" stroke="#38596a" stroke-width="1.6"/>
+<line x1="590" y1="82" x2="617" y2="82" stroke="#38596a" stroke-width="1.6"/>
+<polygon points="486,82 538,51 590,82 538,113" fill="white" stroke="#38596a" stroke-width="1.6"/>
+<text x="538" y="87" text-anchor="middle" fill="#183449" font-size="15" font-weight="400">has</text>
+<text x="177" y="66" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">1</text>
+<text x="289" y="66" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">0..*</text>
+<text x="474" y="66" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">1</text>
+<text x="598" y="66" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">0..1</text>
+</svg>
