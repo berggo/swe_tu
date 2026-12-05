@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="310" viewBox="0 0 780 310" font-family="DejaVu Sans, sans-serif"><title>Use cases</title><desc>One staff actor operates all five functions.</desc>
-<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38596a"/></marker></defs>
-<rect x="200" y="8" width="560" height="290" rx="7" fill="#ffffff" stroke="#38596a" stroke-width="1.6"/>
-<text x="218" y="33" text-anchor="start" fill="#126b68" font-size="16" font-weight="650">DoorLedger</text>
-<line x1="114" y1="148" x2="345" y2="66" stroke="#38596a" stroke-width="1.6"/>
-<ellipse cx="510" cy="66" rx="165" ry="19" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="510" y="71" text-anchor="middle" fill="#183449" font-size="16" font-weight="550">UC-01   Open event</text>
-<line x1="114" y1="148" x2="345" y2="114" stroke="#38596a" stroke-width="1.6"/>
-<ellipse cx="510" cy="114" rx="165" ry="19" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="510" y="119" text-anchor="middle" fill="#183449" font-size="16" font-weight="550">UC-02   Issue ticket</text>
-<line x1="114" y1="148" x2="345" y2="162" stroke="#38596a" stroke-width="1.6"/>
-<ellipse cx="510" cy="162" rx="165" ry="19" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="510" y="167" text-anchor="middle" fill="#183449" font-size="16" font-weight="550">UC-03   Cancel ticket</text>
-<line x1="114" y1="148" x2="345" y2="210" stroke="#38596a" stroke-width="1.6"/>
-<ellipse cx="510" cy="210" rx="165" ry="19" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="510" y="215" text-anchor="middle" fill="#183449" font-size="16" font-weight="550">UC-04   Admit arrival</text>
-<line x1="114" y1="148" x2="345" y2="258" stroke="#38596a" stroke-width="1.6"/>
-<ellipse cx="510" cy="258" rx="165" ry="19" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="510" y="263" text-anchor="middle" fill="#183449" font-size="16" font-weight="550">UC-05   Read roster</text>
-<circle cx="94" cy="117" r="11" fill="#e9f4f0" stroke="#38596a" stroke-width="2"/><line x1="94" y1="128" x2="94" y2="162" stroke="#38596a" stroke-width="1.6"/><line x1="74" y1="142" x2="114" y2="142" stroke="#38596a" stroke-width="1.6"/><line x1="94" y1="162" x2="78" y2="182" stroke="#38596a" stroke-width="1.6"/><line x1="94" y1="162" x2="110" y2="182" stroke="#38596a" stroke-width="1.6"/>
-<text x="94" y="211" text-anchor="middle" fill="#183449" font-size="16" font-weight="650">Desk operator</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4a4a4a"/></marker></defs>
+<rect x="200" y="8" width="560" height="290" rx="7" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="218" y="33" text-anchor="start" fill="#333333" font-size="16" font-weight="650">DoorLedger</text>
+<line x1="114" y1="148" x2="345" y2="66" stroke="#4a4a4a" stroke-width="1.6"/>
+<ellipse cx="510" cy="66" rx="165" ry="19" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="510" y="71" text-anchor="middle" fill="#191919" font-size="16" font-weight="550">UC-01   Open event</text>
+<line x1="114" y1="148" x2="345" y2="114" stroke="#4a4a4a" stroke-width="1.6"/>
+<ellipse cx="510" cy="114" rx="165" ry="19" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="510" y="119" text-anchor="middle" fill="#191919" font-size="16" font-weight="550">UC-02   Issue ticket</text>
+<line x1="114" y1="148" x2="345" y2="162" stroke="#4a4a4a" stroke-width="1.6"/>
+<ellipse cx="510" cy="162" rx="165" ry="19" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="510" y="167" text-anchor="middle" fill="#191919" font-size="16" font-weight="550">UC-03   Cancel ticket</text>
+<line x1="114" y1="148" x2="345" y2="210" stroke="#4a4a4a" stroke-width="1.6"/>
+<ellipse cx="510" cy="210" rx="165" ry="19" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="510" y="215" text-anchor="middle" fill="#191919" font-size="16" font-weight="550">UC-04   Admit arrival</text>
+<line x1="114" y1="148" x2="345" y2="258" stroke="#4a4a4a" stroke-width="1.6"/>
+<ellipse cx="510" cy="258" rx="165" ry="19" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="510" y="263" text-anchor="middle" fill="#191919" font-size="16" font-weight="550">UC-05   Read roster</text>
+<circle cx="94" cy="117" r="11" fill="#f3f3f3" stroke="#4a4a4a" stroke-width="2"/><line x1="94" y1="128" x2="94" y2="162" stroke="#4a4a4a" stroke-width="1.6"/><line x1="74" y1="142" x2="114" y2="142" stroke="#4a4a4a" stroke-width="1.6"/><line x1="94" y1="162" x2="78" y2="182" stroke="#4a4a4a" stroke-width="1.6"/><line x1="94" y1="162" x2="110" y2="182" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="94" y="211" text-anchor="middle" fill="#191919" font-size="16" font-weight="650">Desk operator</text>
 </svg>

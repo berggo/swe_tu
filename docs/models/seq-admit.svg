@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="446" viewBox="0 0 780 446" font-family="DejaVu Sans, sans-serif"><title>UC-04 Admit arrival</title><desc>admit event ticket; admit(event_id, ticket_id); lock writer, read scoped ticket; insert first admission, commit; ADMIT, allow_entry = true; ALREADY_ADMITTED; domain error, roll back; door decision or error</desc>
-<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38596a"/></marker></defs>
-<rect x="14" y="9" width="156" height="34" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="92" y="31" text-anchor="middle" fill="#183449" font-size="16" font-weight="600">Operator</text>
-<line x1="92" y1="44" x2="92" y2="436" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<rect x="216" y="9" width="156" height="34" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="294" y="31" text-anchor="middle" fill="#183449" font-size="16" font-weight="600">CLI</text>
-<line x1="294" y1="44" x2="294" y2="436" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<rect x="418" y="9" width="156" height="34" rx="4" fill="#e9f4f0" stroke="#38596a" stroke-width="1.6"/>
-<text x="496" y="31" text-anchor="middle" fill="#183449" font-size="16" font-weight="600">Desk</text>
-<line x1="496" y1="44" x2="496" y2="436" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<rect x="613" y="9" width="156" height="34" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/>
-<text x="691" y="31" text-anchor="middle" fill="#183449" font-size="16" font-weight="600">Store / SQLite</text>
-<line x1="691" y1="44" x2="691" y2="436" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="193.0" y="75" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">admit event ticket</text>
-<line x1="92" y1="83" x2="294" y2="83" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="395.0" y="109" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">admit(event_id, ticket_id)</text>
-<line x1="294" y1="117" x2="496" y2="117" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="593.5" y="143" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">lock writer, read scoped ticket</text>
-<line x1="496" y1="151" x2="691" y2="151" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="30" y="176" text-anchor="start" fill="#126b68" font-size="13" font-weight="700">alt</text>
-<text x="65" y="176" text-anchor="start" fill="#126b68" font-size="13" font-weight="600">[issued]</text>
-<text x="593.5" y="204" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">insert first admission, commit</text>
-<line x1="496" y1="212" x2="691" y2="212" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="395.0" y="238" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">ADMIT, allow_entry = true</text>
-<line x1="496" y1="246" x2="294" y2="246" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<line x1="24" y1="250" x2="756" y2="250" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="65" y="266" text-anchor="start" fill="#126b68" font-size="13" font-weight="600">[admitted]</text>
-<text x="395.0" y="299" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">ALREADY_ADMITTED</text>
-<line x1="496" y1="307" x2="294" y2="307" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<line x1="24" y1="311" x2="756" y2="311" stroke="#38596a" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="65" y="327" text-anchor="start" fill="#126b68" font-size="13" font-weight="600">[cancelled or missing]</text>
-<text x="395.0" y="360" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">domain error, roll back</text>
-<line x1="496" y1="368" x2="294" y2="368" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
-<rect x="24" y="160" width="732" height="214" fill="none" stroke="#126b68" stroke-width="1.4"/>
-<text x="193.0" y="404" text-anchor="middle" fill="#183449" font-size="13" font-weight="500">door decision or error</text>
-<line x1="294" y1="412" x2="92" y2="412" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4a4a4a"/></marker></defs>
+<rect x="14" y="9" width="156" height="34" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="92" y="31" text-anchor="middle" fill="#191919" font-size="16" font-weight="600">Operator</text>
+<line x1="92" y1="44" x2="92" y2="436" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="216" y="9" width="156" height="34" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="294" y="31" text-anchor="middle" fill="#191919" font-size="16" font-weight="600">CLI</text>
+<line x1="294" y1="44" x2="294" y2="436" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="418" y="9" width="156" height="34" rx="4" fill="#f3f3f3" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="496" y="31" text-anchor="middle" fill="#191919" font-size="16" font-weight="600">Desk</text>
+<line x1="496" y1="44" x2="496" y2="436" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="613" y="9" width="156" height="34" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="691" y="31" text-anchor="middle" fill="#191919" font-size="16" font-weight="600">Store / SQLite</text>
+<line x1="691" y1="44" x2="691" y2="436" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="193.0" y="75" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">admit event ticket</text>
+<line x1="92" y1="83" x2="294" y2="83" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="395.0" y="109" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">admit(event_id, ticket_id)</text>
+<line x1="294" y1="117" x2="496" y2="117" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="593.5" y="143" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">lock writer, read scoped ticket</text>
+<line x1="496" y1="151" x2="691" y2="151" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="176" text-anchor="start" fill="#333333" font-size="13" font-weight="700">alt</text>
+<text x="65" y="176" text-anchor="start" fill="#333333" font-size="13" font-weight="600">[issued]</text>
+<text x="593.5" y="204" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">insert first admission, commit</text>
+<line x1="496" y1="212" x2="691" y2="212" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="395.0" y="238" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">ADMIT, allow_entry = true</text>
+<line x1="496" y1="246" x2="294" y2="246" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<line x1="24" y1="250" x2="756" y2="250" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="65" y="266" text-anchor="start" fill="#333333" font-size="13" font-weight="600">[admitted]</text>
+<text x="395.0" y="299" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">ALREADY_ADMITTED</text>
+<line x1="496" y1="307" x2="294" y2="307" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<line x1="24" y1="311" x2="756" y2="311" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="65" y="327" text-anchor="start" fill="#333333" font-size="13" font-weight="600">[cancelled or missing]</text>
+<text x="395.0" y="360" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">domain error, roll back</text>
+<line x1="496" y1="368" x2="294" y2="368" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="24" y="160" width="732" height="214" fill="none" stroke="#333333" stroke-width="1.4"/>
+<text x="193.0" y="404" text-anchor="middle" fill="#191919" font-size="13" font-weight="500">door decision or error</text>
+<line x1="294" y1="412" x2="92" y2="412" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
 </svg>

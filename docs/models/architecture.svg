@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="199" viewBox="0 0 780 199" font-family="DejaVu Sans, sans-serif"><title>Layered architecture</title><desc>The CLI drives the service, which uses domain rules and one SQLite store.</desc>
-<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38596a"/></marker></defs>
-<rect x="18" y="14" width="177" height="55" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="106.5" y="47.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">CLI</text>
-<rect x="309" y="14" width="165" height="55" rx="4" fill="#e9f4f0" stroke="#38596a" stroke-width="1.6"/><text x="391.5" y="47.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Desk service</text>
-<rect x="603" y="14" width="155" height="55" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="680.5" y="47.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Rules</text>
-<rect x="309" y="123" width="165" height="55" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="391.5" y="156.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Store</text>
-<rect x="603" y="123" width="155" height="55" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="680.5" y="156.5" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">SQLite file</text>
-<line x1="195" y1="41" x2="308" y2="41" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="252" y="28" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">dispatch</text>
-<line x1="474" y1="41" x2="602" y2="41" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="539" y="28" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">validate</text>
-<line x1="391" y1="69" x2="391" y2="122" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="440" y="100" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">SQL / tx</text>
-<line x1="474" y1="151" x2="602" y2="151" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="539" y="137" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">sqlite3</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4a4a4a"/></marker></defs>
+<rect x="18" y="14" width="177" height="55" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/><text x="106.5" y="47.5" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">CLI</text>
+<rect x="309" y="14" width="165" height="55" rx="4" fill="#f3f3f3" stroke="#4a4a4a" stroke-width="1.6"/><text x="391.5" y="47.5" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Desk service</text>
+<rect x="603" y="14" width="155" height="55" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/><text x="680.5" y="47.5" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Rules</text>
+<rect x="309" y="123" width="165" height="55" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/><text x="391.5" y="156.5" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Store</text>
+<rect x="603" y="123" width="155" height="55" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/><text x="680.5" y="156.5" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">SQLite file</text>
+<line x1="195" y1="41" x2="308" y2="41" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="252" y="28" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">dispatch</text>
+<line x1="474" y1="41" x2="602" y2="41" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="539" y="28" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">validate</text>
+<line x1="391" y1="69" x2="391" y2="122" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="440" y="100" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">SQL / tx</text>
+<line x1="474" y1="151" x2="602" y2="151" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="539" y="137" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">sqlite3</text>
 </svg>

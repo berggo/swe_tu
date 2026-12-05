@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="219" viewBox="0 0 780 219" font-family="DejaVu Sans, sans-serif"><title>Ticket lifecycle</title><desc>Transitions are labelled with their triggering requirements.</desc>
-<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38596a"/></marker></defs>
-<circle cx="27" cy="107" r="8" fill="#183449"/>
-<line x1="36" y1="107" x2="190" y2="107" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="106" y="95" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">issue / FR-02</text>
-<rect x="191" y="78" width="143" height="58" rx="4" fill="#e9f4f0" stroke="#38596a" stroke-width="1.6"/><text x="262.5" y="113.0" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Issued</text>
-<rect x="548" y="23" width="187" height="58" rx="4" fill="#e9f4f0" stroke="#38596a" stroke-width="1.6"/><text x="641.5" y="58.0" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Admitted</text>
-<rect x="548" y="145" width="187" height="58" rx="4" fill="#f0f5f8" stroke="#38596a" stroke-width="1.6"/><text x="641.5" y="180.0" text-anchor="middle" fill="#183449" font-size="18" font-weight="650">Cancelled</text>
-<path d="M334 92 L430 52 L546 52" fill="none" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="434" y="37" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">admit / FR-05</text>
-<path d="M334 121 L430 174 L546 174" fill="none" stroke="#38596a" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="433" y="198" text-anchor="middle" fill="#183449" font-size="14" font-weight="400">cancel / FR-04</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4a4a4a"/></marker></defs>
+<circle cx="27" cy="107" r="8" fill="#191919"/>
+<line x1="36" y1="107" x2="190" y2="107" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="106" y="95" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">issue / FR-02</text>
+<rect x="191" y="78" width="143" height="58" rx="4" fill="#f3f3f3" stroke="#4a4a4a" stroke-width="1.6"/><text x="262.5" y="113.0" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Issued</text>
+<rect x="548" y="23" width="187" height="58" rx="4" fill="#f3f3f3" stroke="#4a4a4a" stroke-width="1.6"/><text x="641.5" y="58.0" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Admitted</text>
+<rect x="548" y="145" width="187" height="58" rx="4" fill="#fafafa" stroke="#4a4a4a" stroke-width="1.6"/><text x="641.5" y="180.0" text-anchor="middle" fill="#191919" font-size="18" font-weight="650">Cancelled</text>
+<path d="M334 92 L430 52 L546 52" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="434" y="37" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">admit / FR-05</text>
+<path d="M334 121 L430 174 L546 174" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="433" y="198" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">cancel / FR-04</text>
 </svg>
