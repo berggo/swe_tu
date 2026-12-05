@@ -38,7 +38,7 @@ Every use case assumes a writable local database for updates or an already initi
 
 ### UC-04 · Admit arrival
 
-**Preconditions.** Staff have verified the guest outside the tool and selected the event. **Main flow.** (1) Enter the event and ticket IDs. (2) Find the ticket under a write lock. (3) For an issued ticket, insert the first UTC admission and commit. (4) Return ADMIT with allow_entry true. **Alternatives.** An admitted ticket gives ALREADY_ADMITTED. TICKET_CANCELLED and TICKET_NOT_FOUND deny all other inadmissible tickets. **Postconditions.** At most one entry exists for the ticket. A failed request never grants entry or consumes an additional seat.
+**Preconditions.** Staff have verified the guest outside the tool and selected the event. **Main flow.** (1) Enter the event and ticket IDs. (2) Find the ticket under a write lock. (3) For an issued ticket, insert the first UTC admission and commit. (4) Return ADMIT with allow_entry true. **Alternatives.** An admitted ticket returns REPEAT with allow_entry false and the first admission time. TICKET_CANCELLED and TICKET_NOT_FOUND deny all other inadmissible tickets. **Postconditions.** At most one entry exists for the ticket. Only the first response grants entry. A retry leaves the state, time and quota unchanged.
 
 ### UC-05 · Read roster
 
@@ -60,13 +60,13 @@ Every use case assumes a writable local database for updates or an already initi
 
 ![ST1. State machine for a ticket](models/ticket-state.svg)
 
-**ST1 · Lifecycle.** Issuing creates the ticket. Cancellation and admission are mutually exclusive, and both states preserve ticket history. Rejected commands leave the current state unchanged.
+**ST1 · Lifecycle.** Issuing creates the ticket. Cancellation and admission are mutually exclusive, and both states preserve ticket history. An admitted ticket can be presented again under FR-07. The self-transition returns the original time with entry permission false.
 
 | State | Reserves a seat | Counts as attended | Permitted action |
 | --- | --- | --- | --- |
 | ISSUED | Yes | No | Cancel or admit |
 | CANCELLED | No | No | A new issue may use the same holder code |
-| ADMITTED | Yes | Yes | Read roster |
+| ADMITTED | Yes | Yes | Repeat check returns the original time and denies entry |
 
 The transition from no ticket to ISSUED is FR-02. Release of a seat is FR-04. Admission is FR-05. FR-03 applies to every active ticket, including one already admitted.
 
@@ -125,7 +125,7 @@ The ticket state is computed in a view from the admission and cancellation facts
 
 ![S4. Admit an arrival](models/seq-admit.svg)
 
-**S4 · UC-04.** Only the issued branch writes an admission. A prior admission is reported as a business error in the baseline.
+**S4 · UC-04.** Only the issued branch writes an admission. The repeat branch returns the stored time and denies door entry under FR-07. A missing or cancelled ticket still yields a domain error.
 
 <!-- page -->
 

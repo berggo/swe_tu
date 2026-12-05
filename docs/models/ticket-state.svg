@@ -10,4 +10,6 @@
 <text x="434" y="37" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">admit / FR-05</text>
 <path d="M334 121 L430 174 L546 174" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
 <text x="433" y="198" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">cancel / FR-04</text>
+<path d="M685 81 L685 117 L604 117 L604 83" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="492" y="115" text-anchor="middle" fill="#191919" font-size="14" font-weight="550">retry / FR-07</text>
 </svg>

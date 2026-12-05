@@ -73,6 +73,20 @@ class StorageTests(FileCase):
                                    "admission": ["ticket_id", "admitted_at"]})
         self.note(columns)
 
+    def test_T24_racing_admissions(self):
+        with closing(Store(self.file)) as store:
+            desk = Desk(store)
+            event = desk.create("Arrival", 1)["event_id"]
+            ticket = desk.issue(event, "H-0001")["ticket_id"]
+            results = self.simultaneous([lambda d: d.admit(event, ticket)] * 2)
+            self.assertTrue(all(isinstance(r, dict) for r in results), results)
+            outcomes = sorted(r["outcome"] for r in results)
+            permissions = sorted(r["allow_entry"] for r in results)
+            times = {r["admitted_at"] for r in results}
+            total = desk.roster(event)["admitted"]
+        self.assertEqual((outcomes, permissions, len(times), total), (["ADMIT", "REPEAT"], [False, True], 1, 1))
+        self.note({"outcomes": outcomes, "permissions": permissions, "times": sorted(times), "admissions": total})
+
     def test_T29_holder_storage_boundary(self):
         with closing(Store(self.file)) as store:
             desk = Desk(store)

@@ -1,9 +1,11 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+import sqlite3
+from contextlib import closing
 
 from src.cli import main
-from tests.support import FileCase
+from tests.support import FileCase, ROOT
 
 
 class TerminalTests(FileCase):
@@ -68,3 +70,13 @@ class TerminalTests(FileCase):
                          ("ISSUED", "DUPLICATE_HOLDER", "STORAGE_ERROR"))
         self.note({"statuses": [created, issued, rejected, failed],
                    "results": [ticket["state"], error["error"], storage["error"]]})
+
+    def test_T30_upgrade_from_baseline(self):
+        with closing(sqlite3.connect(self.file)) as db:
+            db.executescript((ROOT / "tests/fixtures/step-3.sql").read_text(encoding="utf-8"))
+            original = db.execute("SELECT admitted_at FROM admission WHERE ticket_id = 1").fetchone()[0]
+        repeat = self.success("admit", 1, 1)
+        roster = self.success("roster", 1)
+        self.assertEqual(repeat, {"outcome": "REPEAT", "allow_entry": False, "admitted_at": original})
+        self.assertEqual((roster["admitted"], roster["tickets"][0]["admitted_at"]), (1, original))
+        self.note({"baseline_time": original, "result": repeat, "admissions": roster["admitted"]})

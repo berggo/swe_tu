@@ -74,11 +74,11 @@ class DeskTests(DeskCase):
         ticket = self.ticket(event)
         self.desk.admit(event, ticket)
         later = Desk(self.store, lambda: LATER)
-        code = self.rejection(later.admit, event, ticket).code
+        repeat = later.admit(event, ticket)
         roster = later.roster(event)
-        actual = [code, roster["tickets"][0]["admitted_at"], roster["admitted"]]
-        self.assertEqual(actual, ["ALREADY_ADMITTED", FIRST, 1])
-        self.note(actual)
+        self.assertEqual(repeat, {"outcome": "REPEAT", "allow_entry": False, "admitted_at": FIRST})
+        self.assertEqual((roster["admitted"], roster["tickets"][0]["admitted_at"]), (1, FIRST))
+        self.note({"repeat": repeat, "admissions": roster["admitted"]})
 
     def test_T13_event_isolation(self):
         event, other = self.event(), self.event()

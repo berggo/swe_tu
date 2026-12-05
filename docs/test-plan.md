@@ -24,7 +24,7 @@ Pure rule tests isolate validation without a database. Integration tests exercis
 
 ## Decision and state oracles
 
-Rules are evaluated from left to right by the order of the rows. A dash indicates that the condition does not affect that decision.
+Read the rows from top to bottom. A dash indicates that the condition does not affect that decision.
 
 | Valid holder | Event exists | Active holder | Free seat | Issue result | Test |
 | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Rules are evaluated from left to right by the order of the rows. A dash indicate
 | ISSUED | Cancel | CANCELLED, available increases by 1 | T08 |
 | ISSUED | Admit | ADMITTED, one timestamp | T11 |
 | ADMITTED | Cancel | ALREADY_ADMITTED, state preserved | T09 |
-| ADMITTED | Admit | ALREADY_ADMITTED, timestamp preserved | T12 |
+| ADMITTED | Admit | REPEAT, allow_entry false, first timestamp preserved | T12, T24, T30 |
 | CANCELLED | Cancel | TICKET_CANCELLED, no extra seat | T10 |
 | CANCELLED | Admit | TICKET_CANCELLED, no admission | T14 |
 
