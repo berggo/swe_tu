@@ -55,3 +55,10 @@ The first command runs all registered tests and the coverage check. The second a
 - [Design, use cases and decisions](docs/design.md) and [exported diagrams](docs/models.pdf)
 - [Verification plan](docs/test-plan.md) and [case register](docs/test-cases.csv)
 - [Task board](docs/process/board.md) and [defect log](docs/process/defects.md)
+- [Test report](docs/test-report.md) and [case-by-case results](docs/test-results.csv)
+- [Requirements traceability](docs/traceability.md)
+- [Change request and impact analysis](docs/process/change-01.md)
+- [Completed code review](docs/process/review.md)
+- [Project reflection](docs/reflection.md)
+
+The main branch contains the release. The dev branch preserves the working history. The step-1 through step-4 tags mark the scope, design, original working system and verified change. To inspect the change in isolation, run git diff step-3..step-4 -- src.

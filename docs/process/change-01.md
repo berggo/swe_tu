@@ -22,3 +22,7 @@
 | Desk instructions | Document the meaning of allow_entry and the behavior of older clients. | Follow the repeated-admission example in README. |
 
 **Rollback.** If the gate must revert, restore the step-3 service and its admission instructions together. Both versions read the same tables. Communicate the exit-code difference to users of scripted consumers before switching.
+
+## Verification and disposition
+
+Implemented and accepted against FR-07. Against the step-3 behavior, T12 raised ALREADY_ADMITTED, T24 observed that error in one competing call, and T30 received exit 2 on the stored baseline ticket. After the service change all three passed, with one admission per ticket. The 30-case uninstrumented release record and the coverage tables are linked from [the report](../test-report.md). The baseline-to-release schema diff is empty.
