@@ -48,7 +48,7 @@ Every use case assumes a writable local database for updates or an already initi
 
 ![A1. Layered architecture](models/architecture.svg)
 
-**A1 · Dependencies.** The CLI translates arguments into service calls and serializes each response. The service owns transaction boundaries, while pure validation rules can run in isolation from SQLite.
+**A1 · Dependencies.** The CLI opens and closes the Store (dashed dependency), dispatches to Desk and serializes each response. Desk owns transaction boundaries and calls pure rules that can run independently of SQLite.
 
 <!-- page -->
 
@@ -86,7 +86,7 @@ The transition from no ticket to ISSUED is FR-02. Release of a seat is FR-04. Ad
 
 The candidate key event_id determines title and capacity. Ticket_id determines event_id, holder and cancelled_at. Ticket_id determines admitted_at in admission. Each determinant is a candidate key of its base relation. Repeated holder codes in different events carry no attendee profile attributes. These dependencies satisfy 3NF. The partial unique index is a conditional business rule.
 
-The ticket state is computed in a view from the admission and cancellation facts. Counts are derived on read. There are no persisted summary columns and no denormalization to reconcile after a failed write.
+The ticket state is computed in a view from the admission and cancellation facts. Two database triggers also reject a conflicting admission or cancellation. Counts are derived on read. There are no persisted summary columns and no denormalization to reconcile after a failed write.
 
 <!-- page -->
 

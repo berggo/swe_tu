@@ -13,4 +13,7 @@
 <text x="440" y="100" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">SQL / tx</text>
 <line x1="474" y1="151" x2="602" y2="151" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
 <text x="539" y="137" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">sqlite3</text>
+<line x1="108" y1="69" x2="108" y2="151" stroke="#4a4a4a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="108" y1="151" x2="308" y2="151" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="204" y="138" text-anchor="middle" fill="#191919" font-size="14" font-weight="400">open / close</text>
 </svg>

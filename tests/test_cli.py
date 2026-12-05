@@ -1,8 +1,7 @@
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import closing, redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 import sqlite3
-from contextlib import closing
 
 from src.cli import main
 from tests.support import FileCase, ROOT
@@ -26,7 +25,7 @@ class TerminalTests(FileCase):
         for name in ("create", "issue", "admit", "cancel", "roster"):
             result = self.command(name, "--help")
             self.assertEqual((result.returncode, result.stderr), (0, ""))
-            self.assertIn("usage:", result.stdout)
+            self.assertIn(f"doorledger {name}", result.stdout)
             exits[name] = result.returncode
         self.note(exits)
 
@@ -49,7 +48,7 @@ class TerminalTests(FileCase):
         exits = []
         for invalid in ("0", "cat", str(2**63)):
             result = self.command("cancel", 1, invalid)
-            self.assertIn("usage:", result.stderr)
+            self.assertIn("doorledger cancel", result.stderr)
             self.assertEqual((result.returncode, result.stdout), (2, ""))
             exits.append(result.returncode)
         self.note({"rejected_exits": exits})

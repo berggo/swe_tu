@@ -47,4 +47,6 @@ Read the rows from top to bottom. A dash indicates that the condition does not a
 
 T17 releases two independently connected writers from a barrier before they compete for one remaining seat. T21 seeds 1,000 tickets, warms the roster once and times 30 complete service calls. The p95 is sample 29 of the sorted values. T18 closes and reopens the database across four process executions. T26 injects a controlled failure before commit. T22 checks the data minimization policy at the schema boundary.
 
+T24 applies the same simultaneous-start method to a single ticket at admission. T30 loads a synthetic SQL dump produced by the step-3 command line and presents the old ticket to the final release.
+
 The report retains observed values for each case, a coverage breakdown and the scope of the performance result. A mismatch between an oracle and implementation is recorded in the defect log with severity, discovery method, fix and a regression check.
