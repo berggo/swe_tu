@@ -1,4 +1,3 @@
-"""Terminal adapter for DoorLedger."""
 import argparse
 from contextlib import closing
 import json

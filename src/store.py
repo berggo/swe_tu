@@ -1,4 +1,3 @@
-"""SQLite connection lifecycle and transaction boundaries."""
 from contextlib import contextmanager
 from pathlib import Path
 import sqlite3

@@ -1,4 +1,3 @@
-"""Application service for the five admission-desk use cases."""
 from collections.abc import Callable
 from datetime import datetime, timezone
 import sqlite3

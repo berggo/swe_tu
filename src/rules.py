@@ -1,9 +1,7 @@
-"""Validation at the desk boundary."""
 import re
 
 
 class DomainError(Exception):
-    """An operator-correctable business rule failure."""
 
     def __init__(self, code: str, message: str):
         super().__init__(message)

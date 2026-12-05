@@ -1,1 +1,0 @@
-"""DoorLedger local admission desk."""
