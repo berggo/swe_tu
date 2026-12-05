@@ -13,14 +13,17 @@ class DeskTests(DeskCase):
         self.note(actual)
 
     def test_T06_duplicate_precedence(self):
-        event = self.event()
-        ticket = self.ticket(event)
-        first = self.rejection(self.desk.issue, event, "H-0001").code
-        self.desk.admit(event, ticket)
-        second = self.rejection(self.desk.issue, event, "H-0001").code
-        actual = [first, second, len(self.desk.roster(event)["tickets"])]
-        self.assertEqual(actual, ["DUPLICATE_HOLDER", "DUPLICATE_HOLDER", 1])
-        self.note(actual)
+        results = {}
+        for capacity in (1, 2):
+            event = self.event(capacity)
+            ticket = self.ticket(event)
+            first = self.rejection(self.desk.issue, event, "H-0001").code
+            self.desk.admit(event, ticket)
+            second = self.rejection(self.desk.issue, event, "H-0001").code
+            actual = [first, second, len(self.desk.roster(event)["tickets"])]
+            self.assertEqual(actual, ["DUPLICATE_HOLDER", "DUPLICATE_HOLDER", 1])
+            results[str(capacity)] = actual
+        self.note(results)
 
     def test_T07_same_holder_two_events(self):
         events = [self.event(), self.event()]

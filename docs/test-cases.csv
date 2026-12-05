@@ -4,7 +4,7 @@
 "T03","Unit","EP","FR-02 NFR-04","Holder codes H-0000 and H-9999","Return the two codes unchanged."
 "T04","Unit","EP / BVA","FR-02 NFR-04","Short, long, lowercase, non-ASCII digits, whitespace, name and email","Every value gives INVALID_HOLDER without echoing the input."
 "T05","Integration","BVA","FR-02 FR-06","Capacity 1, issue two distinct holders","First issue succeeds, second gives SOLD_OUT, one ticket remains."
-"T06","Integration","Decision table","FR-02 FR-03","Capacity 1, repeat the holder before and after admission","DUPLICATE_HOLDER on both repeats, one ticket in the roster."
+"T06","Integration","Decision table","FR-02 FR-03","Capacities 1 and 2, repeat holder before and after admission in each event","DUPLICATE_HOLDER on all four repeats, one ticket per event."
 "T07","Integration","EP","FR-03","Issue H-0001 in each of two events","Both issues succeed and receive distinct ticket IDs."
 "T08","Integration","State transition","FR-03 FR-04 FR-06","Cancel a ticket in a one-seat event and reissue the same holder","One seat released, new ID issued, old row retained as CANCELLED."
 "T09","Integration","State transition","FR-04 FR-05","Cancel after successful admission","ALREADY_ADMITTED, original admission and active seat preserved."
@@ -26,3 +26,4 @@
 "T26","Integration","Fault injection","NFR-01 FR-06","Raise a controlled exception after an insert inside a write transaction","Rollback removes the row, one seat remains, subsequent issue succeeds."
 "T27","System","BVA","FR-04 NFR-05","Supply 0, a non-number and an ID above SQLite’s signed integer range","Each malformed invocation is rejected by the argument parser with exit 2."
 "T28","Integration","Decision table","FR-02 FR-03 NFR-05","Invoke the CLI adapter for create, issue, duplicate and a storage failure","Exit statuses 0, 0, 2, 3 with ISSUED, DUPLICATE_HOLDER and STORAGE_ERROR."
+"T29","Integration","EP","FR-02 NFR-04","Insert a code containing an embedded zero and trailing text directly into SQLite","IntegrityError and zero tickets in the roster."

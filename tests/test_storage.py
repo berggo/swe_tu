@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import math
+import sqlite3
 from threading import Barrier
 from time import perf_counter_ns
 
@@ -71,3 +72,15 @@ class StorageTests(FileCase):
                                    "ticket": ["ticket_id", "event_id", "holder", "cancelled_at"],
                                    "admission": ["ticket_id", "admitted_at"]})
         self.note(columns)
+
+    def test_T29_holder_storage_boundary(self):
+        with closing(Store(self.file)) as store:
+            desk = Desk(store)
+            event = desk.create("Storage boundary", 1)["event_id"]
+            with self.assertRaises(sqlite3.IntegrityError) as failure:
+                with store.transaction(write=True) as db:
+                    db.execute("INSERT INTO ticket(event_id, holder) VALUES (?, ?)",
+                               (event, "H-0001" + chr(0) + "extra"))
+            rows = len(desk.roster(event)["tickets"])
+        self.assertEqual(rows, 0)
+        self.note({"exception": type(failure.exception).__name__, "rows": rows})

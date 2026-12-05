@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS event (
 CREATE TABLE IF NOT EXISTS ticket (
     ticket_id INTEGER PRIMARY KEY,
     event_id INTEGER NOT NULL REFERENCES event(event_id),
-    holder TEXT NOT NULL CHECK (holder GLOB 'H-[0-9][0-9][0-9][0-9]'),
+    holder TEXT NOT NULL CHECK (instr(holder, char(0)) = 0 AND holder GLOB 'H-[0-9][0-9][0-9][0-9]'),
     cancelled_at TEXT
 );
 
