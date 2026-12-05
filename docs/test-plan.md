@@ -20,8 +20,6 @@ Pure rule tests isolate validation without a database. Integration tests exercis
 | Seats remaining | 1 permits one issue | 0 refuses a new holder | T05, T17 |
 | Event-scoped ticket | Existing ticket in selected event | Missing, wrong event, out-of-range argument | T13, T27 |
 
-<!-- page -->
-
 ## Decision and state oracles
 
 Read the rows from top to bottom. A dash indicates that the condition does not affect that decision.

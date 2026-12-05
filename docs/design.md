@@ -16,8 +16,6 @@
 
 Every use case assumes a writable local database for updates or an already initialized, accessible file for lookup. Ticket IDs and event IDs in the CLI are positive integers.
 
-<!-- page -->
-
 ## Use cases in detail
 
 ### UC-01 · Open event
@@ -31,8 +29,6 @@ Every use case assumes a writable local database for updates or an already initi
 ### UC-03 · Cancel ticket
 
 **Preconditions.** The operator has selected the event and a ticket ID. **Main flow.** (1) Read the event-scoped ticket under a write lock. (2) Confirm it is issued. (3) Record the cancellation time and return CANCELLED. **Alternatives.** TICKET_NOT_FOUND for an unknown or wrong-event ticket, TICKET_CANCELLED for a cancelled ticket, ALREADY_ADMITTED after entry. **Postconditions.** The original row remains in the roster and one seat is released only on success.
-
-<!-- page -->
 
 ## Arrival and reporting
 
@@ -49,8 +45,6 @@ Every use case assumes a writable local database for updates or an already initi
 ![A1. Layered architecture](models/architecture.svg)
 
 **A1 · Dependencies.** The CLI opens and closes the Store (dashed dependency), dispatches to Desk and serializes each response. Desk owns transaction boundaries and calls pure rules that can run independently of SQLite.
-
-<!-- page -->
 
 ## Concepts and lifecycle
 
@@ -70,8 +64,6 @@ Every use case assumes a writable local database for updates or an already initi
 
 The transition from no ticket to ISSUED is FR-02. Release of a seat is FR-04. Admission is FR-05. FR-03 applies to every active ticket, including one already admitted.
 
-<!-- page -->
-
 ## Conceptual and logical data models
 
 ![E1. Conceptual ER diagram](models/er-concept.svg)
@@ -88,8 +80,6 @@ The candidate key event_id determines title and capacity. Ticket_id determines e
 
 The ticket state is computed in a view from the admission and cancellation facts. Two database triggers also reject a conflicting admission or cancellation. Counts are derived on read. There are no persisted summary columns and no denormalization to reconcile after a failed write.
 
-<!-- page -->
-
 ## Design classes and decisions
 
 ![C1. Design class diagram](models/design-classes.svg)
@@ -103,8 +93,6 @@ The ticket state is computed in a view from the admission and cancellation facts
 | Derive ticket state from two facts | Store a mutable status and an independent scan counter | A unique admission row supplies the first scan time. Cancellation is recorded on the ticket. No separate counter can drift when an operator retries. |
 | Opaque holder code | Store name and email | The organizer already owns the identity list. The operator can work with a short code, with external lookup when a guest loses it. |
 
-<!-- page -->
-
 ## Allocation sequences
 
 ![S1. Open an event](models/seq-create.svg)
@@ -115,8 +103,6 @@ The ticket state is computed in a view from the admission and cancellation facts
 
 **S2 · UC-02.** A write transaction orders duplicate detection, capacity checking and insertion. The alternative fragments show why a duplicate holder at a full event receives a specific diagnosis.
 
-<!-- page -->
-
 ## Ticket handling sequences
 
 ![S3. Cancel a ticket](models/seq-cancel.svg)
@@ -126,8 +112,6 @@ The ticket state is computed in a view from the admission and cancellation facts
 ![S4. Admit an arrival](models/seq-admit.svg)
 
 **S4 · UC-04.** Only the issued branch writes an admission. The repeat branch returns the stored time and denies door entry under FR-07. A missing or cancelled ticket still yields a domain error.
-
-<!-- page -->
 
 ## Roster sequence
 

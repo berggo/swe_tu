@@ -1,0 +1,486 @@
+{
+  "measured_utc": "2026-11-29T15:19:10+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "kernel": "6.18.57"
+  },
+  "suite_passed": true,
+  "case_register_matches": true,
+  "instrumented_passed": true,
+  "cases": [
+    {
+      "id": "T01",
+      "method": "tests.test_rules.RuleTests.test_T01_event_endpoints",
+      "actual": {
+        "normalized_first": [
+          "X",
+          1
+        ],
+        "last_length": 80,
+        "last_capacity": 1000
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "method": "tests.test_rules.RuleTests.test_T02_invalid_events",
+      "actual": [
+        "INVALID_TITLE",
+        "INVALID_TITLE",
+        "INVALID_TITLE",
+        "INVALID_CAPACITY",
+        "INVALID_CAPACITY",
+        "INVALID_CAPACITY",
+        "INVALID_CAPACITY"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "method": "tests.test_rules.RuleTests.test_T03_holder_endpoints",
+      "actual": [
+        "H-0000",
+        "H-9999"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "method": "tests.test_rules.RuleTests.test_T04_holder_partitions",
+      "actual": {
+        "rejections": 8,
+        "distinct_codes": [
+          "INVALID_HOLDER"
+        ],
+        "echoes": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "method": "tests.test_desk.DeskTests.test_T05_last_seat",
+      "actual": [
+        "ISSUED",
+        "SOLD_OUT",
+        1,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "method": "tests.test_desk.DeskTests.test_T06_duplicate_precedence",
+      "actual": {
+        "1": [
+          "DUPLICATE_HOLDER",
+          "DUPLICATE_HOLDER",
+          1
+        ],
+        "2": [
+          "DUPLICATE_HOLDER",
+          "DUPLICATE_HOLDER",
+          1
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "method": "tests.test_desk.DeskTests.test_T07_same_holder_two_events",
+      "actual": {
+        "events": [
+          1,
+          2
+        ],
+        "tickets": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "method": "tests.test_desk.DeskTests.test_T08_cancel_and_reissue",
+      "actual": {
+        "freed": 1,
+        "ids": [
+          1,
+          2
+        ],
+        "states": [
+          "CANCELLED",
+          "ISSUED"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "method": "tests.test_desk.DeskTests.test_T09_cannot_cancel_admitted",
+      "actual": [
+        "ALREADY_ADMITTED",
+        "2026-11-29T09:00:00Z",
+        1
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "method": "tests.test_desk.DeskTests.test_T10_cancel_twice",
+      "actual": [
+        "CANCELLED",
+        "TICKET_CANCELLED",
+        1
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "method": "tests.test_desk.DeskTests.test_T11_first_entry",
+      "actual": {
+        "outcome": "ADMIT",
+        "allow_entry": true,
+        "admitted_at": "2026-11-29T09:00:00Z"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "method": "tests.test_desk.DeskTests.test_T12_repeat_entry",
+      "actual": {
+        "repeat": {
+          "outcome": "REPEAT",
+          "allow_entry": false,
+          "admitted_at": "2026-11-29T09:00:00Z"
+        },
+        "admissions": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "method": "tests.test_desk.DeskTests.test_T13_event_isolation",
+      "actual": {
+        "errors": [
+          "TICKET_NOT_FOUND",
+          "TICKET_NOT_FOUND",
+          "TICKET_NOT_FOUND",
+          "TICKET_NOT_FOUND"
+        ],
+        "original_state": "ISSUED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "method": "tests.test_desk.DeskTests.test_T14_cannot_admit_cancelled",
+      "actual": [
+        "TICKET_CANCELLED",
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "method": "tests.test_desk.DeskTests.test_T15_roster_mixed",
+      "actual": {
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "states": [
+          "ISSUED",
+          "ADMITTED",
+          "CANCELLED"
+        ],
+        "active_admitted_available": [
+          2,
+          1,
+          1
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "method": "tests.test_desk.DeskTests.test_T16_missing_event",
+      "actual": [
+        "EVENT_NOT_FOUND",
+        "EVENT_NOT_FOUND"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "method": "tests.test_storage.StorageTests.test_T17_last_seat_races",
+      "actual": {
+        "trials": 10,
+        "issued": 10,
+        "sold_out": 10
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "method": "tests.test_cli.TerminalTests.test_T18_process_persistence",
+      "actual": {
+        "fresh_processes": 4,
+        "ticket": 1,
+        "state": "ADMITTED",
+        "first_time": "2026-11-29T15:19:09Z",
+        "reopened_time": "2026-11-29T15:19:09Z"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "method": "tests.test_cli.TerminalTests.test_T19_command_help",
+      "actual": {
+        "create": 0,
+        "issue": 0,
+        "admit": 0,
+        "cancel": 0,
+        "roster": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "method": "tests.test_cli.TerminalTests.test_T20_cli_business_error",
+      "actual": {
+        "exit": 2,
+        "stdout": "",
+        "stderr": {
+          "error": "INVALID_HOLDER",
+          "message": "Use H- followed by four ASCII digits."
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "method": "tests.test_storage.StorageTests.test_T21_roster_latency",
+      "actual": {
+        "rows": 1000,
+        "p95_ms": 1.316,
+        "samples_ms": [
+          0.958,
+          0.999,
+          0.97,
+          0.986,
+          1.134,
+          1.316,
+          1.026,
+          1.28,
+          1.364,
+          1.197,
+          1.123,
+          0.963,
+          0.965,
+          0.978,
+          0.989,
+          0.981,
+          0.96,
+          0.967,
+          0.977,
+          0.974,
+          0.975,
+          0.964,
+          0.992,
+          0.965,
+          0.967,
+          0.989,
+          0.986,
+          0.966,
+          0.961,
+          0.97
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "method": "tests.test_storage.StorageTests.test_T22_schema_minimization",
+      "actual": {
+        "event": [
+          "event_id",
+          "title",
+          "capacity"
+        ],
+        "ticket": [
+          "ticket_id",
+          "event_id",
+          "holder",
+          "cancelled_at"
+        ],
+        "admission": [
+          "ticket_id",
+          "admitted_at"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "method": "tests.test_cli.TerminalTests.test_T23_storage_failure",
+      "actual": {
+        "exit": 3,
+        "stdout": "",
+        "stderr": {
+          "error": "STORAGE_ERROR",
+          "message": "Check the database path, access or lock."
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "method": "tests.test_storage.StorageTests.test_T24_racing_admissions",
+      "actual": {
+        "outcomes": [
+          "ADMIT",
+          "REPEAT"
+        ],
+        "permissions": [
+          false,
+          true
+        ],
+        "times": [
+          "2026-11-29T15:19:10Z"
+        ],
+        "admissions": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T25",
+      "method": "tests.test_desk.DeskTests.test_T25_empty_roster",
+      "actual": [
+        [],
+        0,
+        0,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T26",
+      "method": "tests.test_desk.DeskTests.test_T26_rollback",
+      "actual": [
+        0,
+        1,
+        "ISSUED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "T27",
+      "method": "tests.test_cli.TerminalTests.test_T27_argument_id_range",
+      "actual": {
+        "rejected_exits": [
+          2,
+          2,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T28",
+      "method": "tests.test_cli.TerminalTests.test_T28_adapter_contract",
+      "actual": {
+        "statuses": [
+          0,
+          0,
+          2,
+          3
+        ],
+        "results": [
+          "ISSUED",
+          "DUPLICATE_HOLDER",
+          "STORAGE_ERROR"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T29",
+      "method": "tests.test_storage.StorageTests.test_T29_holder_storage_boundary",
+      "actual": {
+        "exception": "IntegrityError",
+        "rows": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T30",
+      "method": "tests.test_cli.TerminalTests.test_T30_upgrade_from_baseline",
+      "actual": {
+        "baseline_time": "2026-11-29T15:15:42Z",
+        "result": {
+          "outcome": "REPEAT",
+          "allow_entry": false,
+          "admitted_at": "2026-11-29T15:15:42Z"
+        },
+        "admissions": 1
+      },
+      "status": "PASS"
+    }
+  ],
+  "coverage": {
+    "method": "CPython trace, executable Python lines in src, in-process main thread",
+    "hit": 159,
+    "total": 168,
+    "percent": 94.64,
+    "modules": {
+      "__init__.py": {
+        "hit": 0,
+        "total": 0,
+        "missed": []
+      },
+      "__main__.py": {
+        "hit": 0,
+        "total": 2,
+        "missed": [
+          1,
+          3
+        ]
+      },
+      "cli.py": {
+        "hit": 47,
+        "total": 50,
+        "missed": [
+          15,
+          16,
+          18
+        ]
+      },
+      "rules.py": {
+        "hit": 17,
+        "total": 17,
+        "missed": []
+      },
+      "service.py": {
+        "hit": 73,
+        "total": 74,
+        "missed": [
+          10
+        ]
+      },
+      "store.py": {
+        "hit": 22,
+        "total": 25,
+        "missed": [
+          14,
+          15,
+          16
+        ]
+      }
+    }
+  }
+}
