@@ -25,3 +25,4 @@
 "T25","Integration","BVA","FR-01 FR-06","Create a capacity-3 event and read it before issuing tickets","Empty list, zero active and admitted, three available."
 "T26","Integration","Fault injection","NFR-01 FR-06","Raise a controlled exception after an insert inside a write transaction","Rollback removes the row, one seat remains, subsequent issue succeeds."
 "T27","System","BVA","FR-04 NFR-05","Supply 0, a non-number and an ID above SQLite’s signed integer range","Each malformed invocation is rejected by the argument parser with exit 2."
+"T28","Integration","Decision table","FR-02 FR-03 NFR-05","Invoke the CLI adapter for create, issue, duplicate and a storage failure","Exit statuses 0, 0, 2, 3 with ISSUED, DUPLICATE_HOLDER and STORAGE_ERROR."
