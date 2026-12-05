@@ -69,7 +69,7 @@ class Desk:
         with self.store.transaction(write=True) as db:
             ticket = self._ticket(event_id, ticket_id)
             if ticket["state"] == "ADMITTED":
-                raise DomainError("ALREADY_ADMITTED", "This ticket has already been used.")
+                return {"outcome": "REPEAT", "allow_entry": False, "admitted_at": ticket["admitted_at"]}
             admitted_at = self._clock()
             db.execute("INSERT INTO admission(ticket_id, admitted_at) VALUES (?, ?)", (ticket_id, admitted_at))
             return {"outcome": "ADMIT", "allow_entry": True, "admitted_at": admitted_at}

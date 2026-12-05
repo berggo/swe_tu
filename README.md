@@ -27,14 +27,14 @@ python -m src --db demo.sqlite3 admit 1 1
 python -m src --db demo.sqlite3 roster 1
 ```
 
-The final roster has active = 1, admitted = 1 and available = 1. It contains both the admitted and cancelled ticket. A rejected operation returns a JSON error. Help is available with each command, for example python -m src admit --help.
+The final roster has active = 1, admitted = 1 and available = 1. It contains both the admitted and cancelled ticket. Run the admit command a second time for ticket 1. It returns REPEAT, allow_entry false and the original time. Use allow_entry for the door decision. Only true permits entry. A rejected operation returns a JSON error. Help is available with each command, for example python -m src admit --help.
 
 | Command | Arguments | Result |
 | --- | --- | --- |
 | create | title capacity | Event ID, trimmed title and fixed capacity |
 | issue | event_id holder | New ticket ID and ISSUED, or a rule error |
 | cancel | event_id ticket_id | CANCELLED when the ticket was unused |
-| admit | event_id ticket_id | First entry returns ADMIT and allow_entry true |
+| admit | event_id ticket_id | ADMIT on first entry, REPEAT and the original time on later checks |
 | roster | event_id | Event totals and all its ticket rows in ID order |
 
 Successful commands emit one JSON object on stdout and exit 0. Domain errors emit a JSON object on stderr and exit 2. Argument syntax errors use argparse usage text and exit 2. File or SQLite errors emit STORAGE_ERROR and exit 3. Numeric ticket IDs are desk lookup keys. Identity is checked by staff outside the application.
